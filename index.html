@@ -1,0 +1,874 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora Geométrica</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    padding: 35px 18px;
+    background: linear-gradient(135deg, #101b35, #1b3760);
+    color: #fff;
+}
+
+.contenedor {
+    max-width: 900px;
+    margin: auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+header h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #b9c7df;
+}
+
+.panel {
+    background: white;
+    color: #26344d;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 15px 40px #0004;
+}
+
+.titulo {
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.categorias {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.categoria {
+    padding: 16px 8px;
+    border: 2px solid #e2e8f0;
+    background: #f8fafc;
+    color: #334155;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.categoria span {
+    display: block;
+    font-size: 27px;
+    margin-bottom: 7px;
+}
+
+.categoria.activa {
+    background: #eaf1ff;
+    border-color: #2563eb;
+    color: #1d4ed8;
+}
+
+.figuras {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.figura {
+    padding: 13px 7px;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    background: #f8fafc;
+    cursor: pointer;
+    color: #334155;
+}
+
+.figura.activa {
+    border-color: #2563eb;
+    background: #eaf1ff;
+    color: #1d4ed8;
+}
+
+.figura span {
+    display: block;
+    font-size: 26px;
+    margin-bottom: 6px;
+}
+
+.campos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 17px;
+    margin-top: 20px;
+}
+
+.campo label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.campo input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    outline: none;
+    font-size: 15px;
+}
+
+.campo input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px #dbeafe;
+}
+
+.ayuda {
+    margin-top: 12px;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.botones {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+button {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.calcular, .limpiar {
+    padding: 13px 20px;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.calcular {
+    background: #2563eb;
+    color: white;
+    flex: 1;
+}
+
+.limpiar {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.resultado {
+    display: none;
+    margin-top: 25px;
+    padding: 22px;
+    border-radius: 13px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+}
+
+.resultado h2 {
+    color: #1e40af;
+    margin-bottom: 15px;
+}
+
+.valores {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+.valor {
+    background: white;
+    padding: 18px;
+    border-radius: 10px;
+}
+
+.valor small {
+    color: #64748b;
+}
+
+.valor h3 {
+    color: #1d4ed8;
+    font-size: 23px;
+    margin-top: 7px;
+    overflow-wrap: anywhere;
+}
+
+.explicacion {
+    margin-top: 20px;
+    padding: 20px;
+    background: white;
+    border-radius: 12px;
+    border-left: 4px solid #2563eb;
+    line-height: 1.8;
+    color: #334155;
+}
+
+.explicacion h3 {
+    color: #1e40af;
+    margin-bottom: 10px;
+}
+
+.error {
+    color: #dc2626;
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+footer {
+    text-align: center;
+    color: #9fb0cc;
+    margin-top: 25px;
+    font-size: 13px;
+}
+
+@media(max-width: 600px) {
+    .categorias {
+        grid-template-columns: 1fr;
+    }
+
+    .figuras {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .campos {
+        grid-template-columns: 1fr;
+    }
+
+    .panel {
+        padding: 20px;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+<header>
+    <h1>📐 Calculadora Geométrica</h1>
+    <p>Realiza cálculos de áreas, perímetros y volúmenes.</p>
+</header>
+
+<main class="panel">
+
+    <div class="titulo">1. Selecciona el tipo de cálculo</div>
+
+    <div class="categorias">
+
+        <button class="categoria activa"
+        onclick="seleccionarCategoria('planas',this)">
+            <span>◼️</span>
+            Figuras planas
+        </button>
+
+        <button class="categoria"
+        onclick="seleccionarCategoria('regulares',this)">
+            <span>🧊</span>
+            Sólidos regulares
+        </button>
+
+        <button class="categoria"
+        onclick="seleccionarCategoria('irregulares',this)">
+            <span>💧</span>
+            Sólidos irregulares
+        </button>
+
+    </div>
+
+    <div class="titulo" id="tituloFigura">
+        2. Selecciona una figura
+    </div>
+
+    <div class="figuras" id="figuras"></div>
+
+    <div class="titulo" id="tituloMedidas">
+        3. Ingresa las medidas
+    </div>
+
+    <div class="campos" id="campos"></div>
+
+    <p class="ayuda" id="ayuda">
+        Ingresa las medidas en centímetros.
+    </p>
+
+    <div class="botones">
+        <button class="calcular" onclick="calcular()">
+            Calcular resultados
+        </button>
+
+        <button class="limpiar" onclick="limpiar()">
+            Limpiar
+        </button>
+    </div>
+
+    <p class="error" id="error"></p>
+
+    <section class="resultado" id="resultado">
+
+        <h2>Resultados del cálculo</h2>
+
+        <div class="valores" id="valores"></div>
+
+        <div class="explicacion">
+            <h3>¿Cómo se realizó el cálculo?</h3>
+            <div id="explicacionTexto"></div>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    Proyecto académico | Calculadora Geométrica
+</footer>
+
+</div>
+
+<script>
+
+const PI = Math.PI;
+
+let categoriaActual = "planas";
+let figuraActual = "cuadrado";
+
+const configuracion = {
+
+    planas: [
+        {id:"cuadrado", nombre:"Cuadrado", icono:"◼️"},
+        {id:"rectangulo", nombre:"Rectángulo", icono:"▰"},
+        {id:"triangulo", nombre:"Triángulo", icono:"🔺"},
+        {id:"circulo", nombre:"Círculo", icono:"⚪"}
+    ],
+
+    regulares: [
+        {id:"cubo", nombre:"Cubo", icono:"🧊"},
+        {id:"prisma", nombre:"Prisma", icono:"📦"},
+        {id:"cilindro", nombre:"Cilindro", icono:"🥫"},
+        {id:"esfera", nombre:"Esfera", icono:"⚽"},
+        {id:"cono", nombre:"Cono", icono:"🍦"}
+    ],
+
+    irregulares: [
+        {id:"desplazamiento", nombre:"Recipiente cilíndrico", icono:"🧪"}
+    ]
+
+};
+
+const camposFigura = {
+
+    cuadrado: [
+        ["lado","Medida del lado (cm)"]
+    ],
+
+    rectangulo: [
+        ["base","Base (cm)"],
+        ["altura","Altura (cm)"]
+    ],
+
+    triangulo: [
+        ["base","Base (cm)"],
+        ["altura","Altura (cm)"],
+        ["lado1","Primer lado (cm)"],
+        ["lado2","Segundo lado (cm)"],
+        ["lado3","Tercer lado (cm)"]
+    ],
+
+    circulo: [
+        ["radio","Radio (cm)"]
+    ],
+
+    cubo: [
+        ["lado","Medida del lado (cm)"]
+    ],
+
+    prisma: [
+        ["largo","Largo (cm)"],
+        ["ancho","Ancho (cm)"],
+        ["altura","Altura (cm)"]
+    ],
+
+    cilindro: [
+        ["radio","Radio de la base (cm)"],
+        ["altura","Altura del cilindro (cm)"]
+    ],
+
+    esfera: [
+        ["radio","Radio (cm)"]
+    ],
+
+    cono: [
+        ["radio","Radio de la base (cm)"],
+        ["altura","Altura del cono (cm)"]
+    ],
+
+    desplazamiento: [
+        ["inicial","Volumen inicial del agua (ml)"],
+        ["final","Volumen final del agua (ml)"]
+    ]
+
+};
+
+function seleccionarCategoria(categoria, boton) {
+
+    categoriaActual = categoria;
+
+    document.querySelectorAll(".categoria").forEach(b => {
+        b.classList.remove("activa");
+    });
+
+    boton.classList.add("activa");
+
+    const titulos = {
+        planas: "2. Selecciona una figura plana",
+        regulares: "2. Selecciona un sólido regular",
+        irregulares: "2. Selecciona el método de medición"
+    };
+
+    document.getElementById("tituloFigura").textContent =
+        titulos[categoria];
+
+    document.getElementById("ayuda").textContent =
+        categoria === "irregulares"
+        ? "Ingresa los volúmenes en mililitros (ml). El objeto debe quedar completamente sumergido."
+        : "Ingresa todas las medidas en centímetros (cm).";
+
+    const contenedor = document.getElementById("figuras");
+
+    contenedor.innerHTML = "";
+
+    configuracion[categoria].forEach(figura => {
+
+        const botonFigura = document.createElement("button");
+
+        botonFigura.className = "figura";
+
+        botonFigura.innerHTML = `
+            <span>${figura.icono}</span>
+            ${figura.nombre}
+        `;
+
+        botonFigura.onclick = () => {
+            seleccionarFigura(figura.id, botonFigura);
+        };
+
+        contenedor.appendChild(botonFigura);
+
+    });
+
+    seleccionarFigura(
+        configuracion[categoria][0].id,
+        contenedor.querySelector("button")
+    );
+
+}
+
+function seleccionarFigura(figura, boton) {
+
+    figuraActual = figura;
+
+    document.querySelectorAll(".figura").forEach(b => {
+        b.classList.remove("activa");
+    });
+
+    boton.classList.add("activa");
+
+    const contenedor = document.getElementById("campos");
+
+    contenedor.innerHTML = "";
+
+    camposFigura[figura].forEach(campo => {
+
+        const div = document.createElement("div");
+
+        div.className = "campo";
+
+        div.innerHTML = `
+            <label for="${campo[0]}">${campo[1]}</label>
+            <input type="number"
+                id="${campo[0]}"
+                min="0"
+                step="any"
+                placeholder="Ingresa un valor">
+        `;
+
+        contenedor.appendChild(div);
+
+    });
+
+    document.getElementById("tituloMedidas").textContent =
+        "3. " + (
+            figura === "desplazamiento"
+            ? "Ingresa los niveles del agua"
+            : "Ingresa las medidas de la figura"
+        );
+
+    limpiarResultado();
+
+}
+
+function obtenerDatos() {
+
+    let datos = {};
+
+    for (const campo of camposFigura[figuraActual]) {
+
+        const entrada = document.getElementById(campo[0]);
+
+        const valor = Number(entrada.value);
+
+        if (
+            entrada.value.trim() === "" ||
+            !Number.isFinite(valor) ||
+            valor <= 0
+        ) {
+            throw new Error(
+                "Completa todas las medidas con valores mayores que cero."
+            );
+        }
+
+        datos[campo[0]] = valor;
+
+    }
+
+    return datos;
+
+}
+
+function mostrarResultados(resultados, explicacion) {
+
+    const contenedor = document.getElementById("valores");
+
+    contenedor.innerHTML = "";
+
+    resultados.forEach(resultado => {
+
+        contenedor.innerHTML += `
+            <div class="valor">
+                <small>${resultado.nombre}</small>
+                <h3>${resultado.valor}</h3>
+            </div>
+        `;
+
+    });
+
+    document.getElementById("explicacionTexto").innerHTML =
+        explicacion;
+
+    document.getElementById("resultado").style.display = "block";
+
+}
+
+function calcular() {
+
+    document.getElementById("error").textContent = "";
+
+    try {
+
+        const d = obtenerDatos();
+
+        let area, perimetro, volumen, explicacion;
+        let resultados = [];
+
+        switch (figuraActual) {
+
+            // FIGURAS PLANAS
+
+            case "cuadrado":
+
+                area = d.lado ** 2;
+                perimetro = 4 * d.lado;
+
+                resultados = [
+                    {nombre:"Área", valor:area.toFixed(2)+" cm²"},
+                    {nombre:"Perímetro", valor:perimetro.toFixed(2)+" cm"}
+                ];
+
+                explicacion = `
+                    <b>Área:</b><br>
+                    Fórmula: lado × lado<br>
+                    Operación: ${d.lado} × ${d.lado}<br>
+                    Resultado: ${area.toFixed(2)} cm²<br><br>
+
+                    <b>Perímetro:</b><br>
+                    Fórmula: 4 × lado<br>
+                    Operación: 4 × ${d.lado}<br>
+                    Resultado: ${perimetro.toFixed(2)} cm
+                `;
+
+                break;
+
+            case "rectangulo":
+
+                area = d.base * d.altura;
+                perimetro = 2 * (d.base + d.altura);
+
+                resultados = [
+                    {nombre:"Área",valor:area.toFixed(2)+" cm²"},
+                    {nombre:"Perímetro",valor:perimetro.toFixed(2)+" cm"}
+                ];
+
+                explicacion = `
+                    <b>Área:</b><br>
+                    Fórmula: base × altura<br>
+                    Operación: ${d.base} × ${d.altura}<br>
+                    Resultado: ${area.toFixed(2)} cm²<br><br>
+
+                    <b>Perímetro:</b><br>
+                    Fórmula: 2 × (base + altura)<br>
+                    Operación: 2 × (${d.base} + ${d.altura})<br>
+                    Resultado: ${perimetro.toFixed(2)} cm
+                `;
+
+                break;
+
+            case "triangulo":
+
+                if (
+                    d.base >= d.lado1 + d.lado2 ||
+                    d.lado1 >= d.base + d.lado2 ||
+                    d.lado2 >= d.base + d.lado1
+                ) {
+                    throw new Error(
+                        "Las medidas de los lados no forman un triángulo válido."
+                    );
+                }
+
+                area = (d.base * d.altura) / 2;
+                perimetro = d.base + d.lado1 + d.lado2;
+
+                resultados = [
+                    {nombre:"Área",valor:area.toFixed(2)+" cm²"},
+                    {nombre:"Perímetro",valor:perimetro.toFixed(2)+" cm"}
+                ];
+
+                explicacion = `
+                    <b>Área:</b><br>
+                    Fórmula: (base × altura) / 2<br>
+                    Operación: (${d.base} × ${d.altura}) / 2<br>
+                    Resultado: ${area.toFixed(2)} cm²<br><br>
+
+                    <b>Perímetro:</b><br>
+                    Operación: ${d.base} + ${d.lado1} + ${d.lado2}<br>
+                    Resultado: ${perimetro.toFixed(2)} cm
+                `;
+
+                break;
+
+            case "circulo":
+
+                area = PI * d.radio ** 2;
+                perimetro = 2 * PI * d.radio;
+
+                resultados = [
+                    {nombre:"Área",valor:area.toFixed(2)+" cm²"},
+                    {nombre:"Perímetro",valor:perimetro.toFixed(2)+" cm"}
+                ];
+
+                explicacion = `
+                    <b>Área:</b><br>
+                    Fórmula: π × radio²<br>
+                    Operación: 3.1416 × ${d.radio}²<br>
+                    Resultado: ${area.toFixed(2)} cm²<br><br>
+
+                    <b>Perímetro:</b><br>
+                    Fórmula: 2 × π × radio<br>
+                    Operación: 2 × 3.1416 × ${d.radio}<br>
+                    Resultado: ${perimetro.toFixed(2)} cm
+                `;
+
+                break;
+
+            // SÓLIDOS REGULARES
+
+            case "cubo":
+
+                volumen = d.lado ** 3;
+
+                resultados = [
+                    {nombre:"Volumen",valor:volumen.toFixed(2)+" cm³"}
+                ];
+
+                explicacion = `
+                    <b>Volumen del cubo:</b><br>
+                    Fórmula: lado × lado × lado<br>
+                    Operación: ${d.lado} × ${d.lado} × ${d.lado}<br>
+                    Resultado: ${volumen.toFixed(2)} cm³
+                `;
+
+                break;
+
+            case "prisma":
+
+                volumen = d.largo * d.ancho * d.altura;
+
+                resultados = [
+                    {nombre:"Volumen",valor:volumen.toFixed(2)+" cm³"}
+                ];
+
+                explicacion = `
+                    <b>Volumen del prisma rectangular:</b><br>
+                    Fórmula: largo × ancho × altura<br>
+                    Operación: ${d.largo} × ${d.ancho} × ${d.altura}<br>
+                    Resultado: ${volumen.toFixed(2)} cm³
+                `;
+
+                break;
+
+            case "cilindro":
+
+                area = PI * d.radio ** 2;
+                volumen = area * d.altura;
+
+                resultados = [
+                    {nombre:"Área de la base",valor:area.toFixed(2)+" cm²"},
+                    {nombre:"Volumen",valor:volumen.toFixed(2)+" cm³"}
+                ];
+
+                explicacion = `
+                    <b>Volumen del cilindro:</b><br>
+                    Fórmula: π × radio² × altura<br>
+                    Radio ingresado: ${d.radio} cm<br>
+                    Altura ingresada: ${d.altura} cm<br><br>
+
+                    Primero calculamos el área de la base:<br>
+                    3.1416 × ${d.radio}² = ${area.toFixed(2)} cm²<br><br>
+
+                    Después multiplicamos por la altura:<br>
+                    ${area.toFixed(2)} × ${d.altura}<br><br>
+
+                    <b>Volumen final: ${volumen.toFixed(2)} cm³</b>
+                `;
+
+                break;
+
+            case "esfera":
+
+                volumen = (4 / 3) * PI * d.radio ** 3;
+
+                resultados = [
+                    {nombre:"Volumen",valor:volumen.toFixed(2)+" cm³"}
+                ];
+
+                explicacion = `
+                    <b>Volumen de la esfera:</b><br>
+                    Fórmula: (4 × π × radio³) / 3<br>
+                    Operación: (4 × 3.1416 × ${d.radio}³) / 3<br>
+                    Resultado: ${volumen.toFixed(2)} cm³
+                `;
+
+                break;
+
+            case "cono":
+
+                volumen = (PI * d.radio ** 2 * d.altura) / 3;
+
+                resultados = [
+                    {nombre:"Volumen",valor:volumen.toFixed(2)+" cm³"}
+                ];
+
+                explicacion = `
+                    <b>Volumen del cono:</b><br>
+                    Fórmula: (π × radio² × altura) / 3<br>
+                    Operación: (3.1416 × ${d.radio}² × ${d.altura}) / 3<br>
+                    Resultado: ${volumen.toFixed(2)} cm³
+                `;
+
+                break;
+
+            // SÓLIDO IRREGULAR
+
+            case "desplazamiento":
+
+                if (d.final <= d.inicial) {
+                    throw new Error(
+                        "El volumen final debe ser mayor que el volumen inicial."
+                    );
+                }
+
+                volumen = d.final - d.inicial;
+
+                resultados = [
+                    {nombre:"Volumen del objeto",valor:volumen.toFixed(2)+" cm³"}
+                ];
+
+                explicacion = `
+                    <b>Método de desplazamiento de agua:</b><br>
+                    Volumen inicial del agua: ${d.inicial} ml<br>
+                    Volumen final del agua: ${d.final} ml<br><br>
+
+                    Fórmula: volumen final - volumen inicial<br>
+                    Operación: ${d.final} - ${d.inicial}<br><br>
+
+                    <b>Volumen del objeto: ${volumen.toFixed(2)} cm³</b><br><br>
+
+                    El resultado se expresa en cm³ porque 1 ml equivale a 1 cm³.
+                `;
+
+                break;
+
+        }
+
+        mostrarResultados(resultados, explicacion);
+
+    } catch (error) {
+
+        document.getElementById("error").textContent = error.message;
+
+        document.getElementById("resultado").style.display = "none";
+
+    }
+
+}
+
+function limpiarResultado() {
+
+    document.getElementById("resultado").style.display = "none";
+    document.getElementById("error").textContent = "";
+
+}
+
+function limpiar() {
+
+    document.querySelectorAll("#campos input").forEach(input => {
+        input.value = "";
+    });
+
+    limpiarResultado();
+
+}
+
+// Iniciar aplicación
+
+seleccionarCategoria(
+    "planas",
+    document.querySelector(".categoria")
+);
+
+</script>
+
+</body>
+</html>
